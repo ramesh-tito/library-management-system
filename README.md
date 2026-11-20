@@ -1,0 +1,62 @@
+# Library Management System (Java)
+
+A console-based library system built with **core Java 21**, no external libraries.
+It manages books and members, issues and returns books, and calculates late fines.
+Data is saved to disk, so nothing is lost when the program closes.
+
+## Features
+- Add books and register members
+- List and search books by title or author
+- Issue a book (14-day loan, maximum 3 active loans per member)
+- Return a book with an automatic fine (Rs. 2 per overdue day)
+- View overdue books with the fine so far
+- Data persisted in plain text files under `data/`
+
+## Tech and concepts used
+- Java 21 (records-free OOP, streams, `java.time`, text blocks, switch expressions)
+- Layered design: `model` -> `repository` -> `service` -> `ui`
+- Custom exception (`LibraryException`) for business rule violations
+- Injectable `Clock`, so date-based logic (fines, overdue) is easy to test
+- File I/O with `java.nio.file`
+- Unit tests without any framework
+
+## Project structure
+```
+src/main/java/com/ramesh/library/
+  model/        Book, Member, Loan
+  repository/   LibraryRepository (loads and saves data files)
+  service/      LibraryService (all business rules), LibraryException
+  ui/           Main (console menu)
+src/test/java/com/ramesh/library/
+  LibraryServiceTest.java
+```
+
+## How to run
+Requires JDK 17 or newer.
+
+```bash
+./build.sh                                   # compiles into ./out
+java -cp out com.ramesh.library.ui.Main      # start the app
+java -cp out com.ramesh.library.LibraryServiceTest   # run the tests
+```
+
+## Sample session
+```
+1. Add book        5. Issue book
+2. Add member      6. Return book
+3. List books      7. Overdue books
+4. Search books    8. List members
+0. Exit
+Choose: 5
+Book id: 1
+Member id: 1
+Issued. Due date: 2026-12-04
+```
+
+## Possible improvements
+- Replace file storage with MySQL using JDBC
+- Add a REST API with Spring Boot
+- Add a Swing or JavaFX interface
+
+## Author
+Ramesh
