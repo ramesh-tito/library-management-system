@@ -1,5 +1,7 @@
 out/
+target/
 data/
 *.class
 .idea/
 *.iml
+.mvn/wrapper/maven-wrapper.jar
