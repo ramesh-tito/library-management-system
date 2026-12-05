@@ -2,6 +2,7 @@
 
 A library system built with **core Java 21**. The business rules (issue, return, fines) are written once in a
 service class and used by two front ends: a **console app** and a **Spring Boot REST API with a web page**.
+service class and used by two front ends: Spring Boot, featuring Web UI, REST API, file persistence and unit tests.
 Data is saved to disk, so nothing is lost when the program closes.
 
 ## Features
